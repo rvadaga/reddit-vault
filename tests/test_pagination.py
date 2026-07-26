@@ -3,8 +3,8 @@ from __future__ import annotations
 import respx
 from httpx import Response
 
-from personal_reddit_search.config import Settings
-from personal_reddit_search.reddit_client import RedditClient
+from reddit_vault.config import Settings
+from reddit_vault.reddit_client import RedditClient
 
 from .conftest import make_listing, make_t3
 

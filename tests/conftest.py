@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 
-from personal_reddit_search.config import Settings
-from personal_reddit_search.database import Database
+from reddit_vault.config import Settings
+from reddit_vault.database import Database
 
 
 @pytest.fixture
@@ -16,7 +16,7 @@ def settings(tmp_path: Path) -> Settings:
         client_id="test-client-id",
         client_secret="test-client-secret",
         redirect_uri="http://127.0.0.1:65010/callback",
-        user_agent="macos:personal-reddit-search:0.1.0 (by /u/testuser)",
+        user_agent="macos:reddit-vault:0.1.0 (by /u/testuser)",
         token_path=tmp_path / "token.json",
         database_path=tmp_path / "reddit.db",
     )

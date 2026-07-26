@@ -16,7 +16,7 @@ only in direct response to a command the user ran.
 ## Token storage — known limitation
 
 The OAuth token file (`REDDIT_TOKEN_PATH`, default
-`~/.config/personal-reddit-search/token.json`) is written with `0600`
+`~/.config/reddit-vault/token.json`) is written with `0600`
 permissions (owner read/write only), but it is **not encrypted at rest**.
 Anyone with read access to that file as the owning user (or root) can read
 the access/refresh tokens. This is a deliberate, documented trade-off for

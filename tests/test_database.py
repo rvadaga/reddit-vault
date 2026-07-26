@@ -3,8 +3,8 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from personal_reddit_search.database import Database
-from personal_reddit_search.models import ItemType, RedditItem, VoteState
+from reddit_vault.database import Database
+from reddit_vault.models import ItemType, RedditItem, VoteState
 
 
 def _item(**overrides: Any) -> RedditItem:

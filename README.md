@@ -1,4 +1,4 @@
-# personal-reddit-search
+# reddit-vault
 
 A private, single-user, non-commercial, read-only Reddit CLI client. It
 authenticates via Reddit OAuth as one specific Reddit account, syncs that
@@ -28,7 +28,7 @@ fit for "read my own account's data, locally, for my own search."
   subreddits into a local SQLite database (`sync saved`, `sync upvoted`,
   `sync subreddits`, `sync all`, each with `--full` for a full resync)
 - Local full-text search over synced data via SQLite FTS5 (`search`)
-- Public Reddit post search (`reddit-search`) and subreddit search
+- Public Reddit post search (`post-search`) and subreddit search
   (`subreddit-search`)
 - Local database stats (`db stats`)
 - Incremental sync with resumable checkpoints, retry-with-backoff on
@@ -103,7 +103,7 @@ type checking, and running tests.
 ## Authentication
 
 ```bash
-uv run reddit-search auth login
+uv run reddit-vault auth login
 ```
 
 This opens (or prints, if it can't open a browser) the Reddit authorization
@@ -113,29 +113,29 @@ token at `REDDIT_TOKEN_PATH`.
 ## Synchronization
 
 ```bash
-uv run reddit-search sync all
+uv run reddit-vault sync all
 # or individually:
-uv run reddit-search sync saved
-uv run reddit-search sync upvoted
-uv run reddit-search sync subreddits
+uv run reddit-vault sync saved
+uv run reddit-vault sync upvoted
+uv run reddit-vault sync subreddits
 
 # force a full resync instead of incremental:
-uv run reddit-search sync saved --full
+uv run reddit-vault sync saved --full
 ```
 
 ## Search examples
 
 ```bash
 # local full-text search over your synced saved/upvoted items
-uv run reddit-search search "rust async runtime"
-uv run reddit-search search '"exact phrase match"' --source saved --type post
-uv run reddit-search search "sqlite fts5" --subreddit rust --sort created --limit 10
+uv run reddit-vault search "rust async runtime"
+uv run reddit-vault search '"exact phrase match"' --source saved --type post
+uv run reddit-vault search "sqlite fts5" --subreddit rust --sort created --limit 10
 
 # public Reddit post search
-uv run reddit-search reddit-search "local llm inference" --sort top --time month
+uv run reddit-vault post-search "local llm inference" --sort top --time month
 
 # public subreddit search
-uv run reddit-search subreddit-search "self hosting"
+uv run reddit-vault subreddit-search "self hosting"
 ```
 
 ## Privacy and retention
@@ -162,5 +162,5 @@ handled locally.
 Early / vertical-slice implementation. The full path — `auth login` →
 `sync saved` / `sync upvoted` / `sync subreddits` / `sync all` → local
 SQLite+FTS5 storage → `search` — is implemented and covered by tests, as are
-public `reddit-search` and `subreddit-search`. No manual purge command
+public `post-search` and `subreddit-search`. No manual purge command
 exists yet (see privacy doc); no semantic search backend exists yet.

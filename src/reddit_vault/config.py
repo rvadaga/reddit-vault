@@ -20,9 +20,9 @@ class Settings(BaseSettings):
     client_id: str = ""
     client_secret: SecretStr = SecretStr("")
     redirect_uri: str = "http://127.0.0.1:65010/callback"
-    user_agent: str = "unknown:personal-reddit-search:0.1.0 (by /u/unknown)"
-    token_path: Path = Path("~/.config/personal-reddit-search/token.json")
-    database_path: Path = Path("~/.local/share/personal-reddit-search/reddit.db")
+    user_agent: str = "unknown:reddit-vault:0.1.0 (by /u/unknown)"
+    token_path: Path = Path("~/.config/reddit-vault/token.json")
+    database_path: Path = Path("~/.local/share/reddit-vault/reddit.db")
 
     @model_validator(mode="after")
     def _expand_paths(self) -> Settings:

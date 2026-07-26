@@ -1,5 +1,5 @@
 [project]
-name = "personal-reddit-search"
+name = "reddit-vault"
 version = "0.1.0"
 description = "Private, single-user, read-only Reddit CLI client with local full-text search."
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-reddit-search = "personal_reddit_search.cli:app"
+reddit-vault = "reddit_vault.cli:app"
 
 [dependency-groups]
 dev = [
@@ -30,7 +30,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/personal_reddit_search"]
+packages = ["src/reddit_vault"]
 
 [tool.ruff]
 line-length = 100

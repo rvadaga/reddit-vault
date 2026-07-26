@@ -1,4 +1,4 @@
-"""Typer CLI entry point for personal-reddit-search."""
+"""Typer CLI entry point for reddit-vault."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def auth_status() -> None:
     tokenset = store.load()
 
     if tokenset is None:
-        typer.echo("Not authenticated. Run `reddit-search auth login`.")
+        typer.echo("Not authenticated. Run `reddit-vault auth login`.")
         raise typer.Exit(code=1)
 
     expired = datetime.now(tz=UTC) >= tokenset.expires_at
@@ -235,8 +235,8 @@ def search_cmd(
         _print_item(item)
 
 
-@app.command("reddit-search")
-def reddit_search_cmd(
+@app.command("post-search")
+def post_search_cmd(
     query: str,
     subreddit: str | None = typer.Option(None, "--subreddit"),
     sort: str | None = typer.Option(None, "--sort"),

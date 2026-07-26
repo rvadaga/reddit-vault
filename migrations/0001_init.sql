@@ -1,4 +1,4 @@
--- Initial schema for personal-reddit-search.
+-- Initial schema for reddit-vault.
 --
 -- FTS5 design: `items_fts` is a standalone (external content-less) FTS5 table
 -- kept in sync manually by database.py on upsert/mark_deleted, rather than a

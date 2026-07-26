@@ -6,10 +6,10 @@ import pytest
 import respx
 from httpx import Response
 
-from personal_reddit_search import sync
-from personal_reddit_search.config import Settings
-from personal_reddit_search.database import Database
-from personal_reddit_search.reddit_client import RedditClient, TransportError
+from reddit_vault import sync
+from reddit_vault.config import Settings
+from reddit_vault.database import Database
+from reddit_vault.reddit_client import RedditClient, TransportError
 
 from .conftest import make_listing, make_t3
 
@@ -31,7 +31,7 @@ def test_transient_failure_triggers_bounded_retry_then_succeeds(
     ]
 
     client = _client(settings)
-    with patch("personal_reddit_search.sync.time.sleep") as mock_sleep:
+    with patch("reddit_vault.sync.time.sleep") as mock_sleep:
         n = sync.sync_saved(client, db, "testuser")
 
     assert n == 1
@@ -44,7 +44,7 @@ def test_transient_failure_exceeds_budget_raises(settings: Settings, db: Databas
     route.mock(return_value=Response(500, text="server error"))
 
     client = _client(settings)
-    with patch("personal_reddit_search.sync.time.sleep"), pytest.raises(TransportError):
+    with patch("reddit_vault.sync.time.sleep"), pytest.raises(TransportError):
         sync.sync_saved(client, db, "testuser")
 
     run = db.conn.execute("SELECT status FROM sync_runs ORDER BY id DESC LIMIT 1").fetchone()
@@ -61,7 +61,7 @@ def test_rate_limit_sleeps_instead_of_failing(settings: Settings, db: Database) 
     ]
 
     client = _client(settings)
-    with patch("personal_reddit_search.sync.time.sleep") as mock_sleep:
+    with patch("reddit_vault.sync.time.sleep") as mock_sleep:
         n = sync.sync_saved(client, db, "testuser")
 
     assert n == 1
@@ -85,7 +85,7 @@ def test_sync_resumes_from_checkpoint_after_simulated_crash(
     ]
 
     client = _client(settings)
-    with patch("personal_reddit_search.sync.time.sleep"), pytest.raises(TransportError):
+    with patch("reddit_vault.sync.time.sleep"), pytest.raises(TransportError):
         sync.sync_saved(client, db, "testuser")
 
     # Checkpoint should reflect the last successfully committed page.

@@ -41,7 +41,7 @@ class NotAuthenticatedError(RuntimeError):
     """Raised when no token is stored and the caller needs to run `auth login`."""
 
     def __init__(self) -> None:
-        super().__init__("No stored credentials. Run `reddit-search auth login` first.")
+        super().__init__("No stored credentials. Run `reddit-vault auth login` first.")
 
 
 class TokenExchangeError(RuntimeError):

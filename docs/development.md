@@ -21,7 +21,7 @@ uv run mypy src
 uv run pytest
 
 # Run the CLI
-uv run reddit-search --help
+uv run reddit-vault --help
 ```
 
 All tests mock Reddit's HTTP API with [`respx`](https://lundberg.github.io/respx/)

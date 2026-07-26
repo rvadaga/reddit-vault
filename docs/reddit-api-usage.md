@@ -53,4 +53,4 @@ a default) rather than treating it as a failure.
    `body`/`selftext` is `"[deleted]"` or `"[removed]"`, or the response
    includes a truthy `removed_by_category`. This heuristic may misclassify
    edge cases and may need refinement as real-world data is observed (see
-   `parse_reddit_item` in `src/personal_reddit_search/models.py`).
+   `parse_reddit_item` in `src/reddit_vault/models.py`).

@@ -7,8 +7,8 @@ import pytest
 import respx
 from httpx import Response
 
-from personal_reddit_search import oauth
-from personal_reddit_search.config import Settings
+from reddit_vault import oauth
+from reddit_vault.config import Settings
 
 from .conftest import near_future, near_past
 
